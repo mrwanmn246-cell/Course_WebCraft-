@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية HTML5 - البوابة الرئيسية</title>
+    <link href="logo.png" type="image/x-icon" rel="icon"/>
+    <!-- خط القاهرة ومكتبة الأيقونات الشهيرة Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-orange: #e34f26; /* لون HTML الرسمي */
+            --secondary-orange: #f06529;
+            --blue-accent: #38bdf8; /* لون برمجيات بايثون وقواعد البيانات */
+            --dark-blue: #0f172a;
+            --glass-bg: rgba(30, 41, 59, 0.45);
+            --border-glass: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #1e1b4b 0%, #0f172a 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        /* حاوية تساقط الرموز المتنوعة (HTML5, Python, SQL) */
+        #falling-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .falling-item {
+            position: absolute;
+            opacity: 0.12; /* خفيف جداً لمنع تشتيت الانتباه */
+            animation: fall linear infinite;
+            pointer-events: none;
+        }
+
+        /* تخصيص ألوان الأيقونات حسب هويتها */
+        .icon-html { color: var(--secondary-orange); }
+        .icon-python { color: #ffe873; }
+        .icon-sql { color: var(--blue-accent); }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10%) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.15; }
+            90% { opacity: 0.15; }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* كارت الواجهة الرئيسي */
+        .hero-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            padding: 50px 30px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 650px;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        /* شعار الأكاديمية التفاعلي */
+        .brand-icon {
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--secondary-orange), var(--blue-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.3));
+            animation: wave 3s infinite ease-in-out;
+            margin-bottom: 15px;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(to left, #fff, var(--blue-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+        }
+
+        /* زر البدء الأنيق ذو الوهج البرتقالي الرائع */
+        .btn-start {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 45px;
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--secondary-orange) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 14px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(227, 79, 38, 0.3);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(227, 79, 38, 0.5);
+        }
+
+        /* قسم التعريف بمسار تعلم HTML5 والبرمجة */
+        .info-section {
+            width: 100%;
+            max-width: 650px;
+            z-index: 10;
+            text-align: right;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--blue-accent);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-text {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* قائمة المميزات الفخمة */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .features-grid { grid-template-columns: 1fr; }
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1.5px solid rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .feature-card i {
+            color: var(--secondary-orange);
+            font-size: 1.3rem;
+            margin-top: 3px;
+        }
+
+        .feature-card h4 {
+            font-size: 0.95rem;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .feature-card p {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+<!-- الخلفية المتساقطة للرموز -->
+<div id="falling-container"></div>
+
+<!-- الكارت الرئيسي والترحيب -->
+<div class="hero-card">
+    <div class="brand-icon">
+        <i class="fa-solid fa-laptop-code"></i>
+    </div>
+    <h1>مرحباً بك في أكاديمية HTML5</h1>
+    <p class="subtitle">تعلم البرمجة من الصفر الحقيقي وحتى الاحتراف وسوق العمل</p>
+    
+    <a href="account.html" class="btn-start">
+        ابدأ رحلتك البرمجية الآن
+        <i class="fa-solid fa-arrow-left"></i>
+    </a>
+</div>
+
+<!-- قسم تفاصيل تعلم HTML5 -->
+<div class="info-section">
+    <div class="section-title">
+        <i class="fa-brands fa-html5" style="color: var(--secondary-orange); font-size: 1.5rem;"></i>
+        لماذا نبدأ بتعلم لغة HTML5؟
+    </div>
+    <p class="info-text">
+        لغة <strong>HTML5</strong> ليست مجرد لغة برمجة، بل هي العمود الفقري والمخطط الهيكلي الثابت لأي موقع وتطبيق تشاهده على شبكة الإنترنت اليوم. بدونها لا توجد أزرار، ولا حقول إدخال، ولا نوافذ تصفح. هي البداية المثالية لكل من يبحث عن مسار مهني متميز في الويب ومجالات التطوير المختلفة.
+    </p>
+
+    <!-- مميزات المسار داخل الأكاديمية -->
+    <div class="features-grid">
+        <div class="feature-card">
+            <i class="fa-solid fa-cubes"></i>
+            <div>
+                <h4>تأسيس الويب الصلب</h4>
+                <p>تتعلم كيفية بناء الهيكل الأساسي للصفحات بشكل سليم ومتوافق مع محركات البحث.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <i class="fa-brands fa-python"></i>
+            <div>
+                <h4>مرونة برمجية</h4>
+                <p>تجهيز شامل لدخول مجالات بايثون (Python) لتطوير السيرفرات والذكاء الاصطناعي.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-database"></i>
+            <div>
+                <h4>قواعد البيانات SQL</h4>
+                <p>فهم كيفية ربط الواجهات التي تصممها بقواعد البيانات المنظمة وتخزين بيانات المستخدمين.</p>
+            </div>
+        </div>
+        <div class="feature-card">
+            <i class="fa-solid fa-circle-check"></i>
+            <div>
+                <h4>تطبيقات حقيقية</h4>
+                <p>مشاريع تفاعلية حية تبنيها وتتحكم فيها بنفسك من اللحظة الأولى.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function createFallingIcons() {
+        const container = document.getElementById('falling-container');
+        
+        // الرموز المطلوبة: HTML5, Python, SQL
+        const iconTemplates = [
+            { class: 'fa-brands fa-html5 icon-html' },
+            { class: 'fa-brands fa-python icon-python' },
+            { class: 'fa-solid fa-database icon-sql' },
+            { class: 'fa-solid fa-code icon-html' },
+            { class: 'fa-solid fa-server icon-sql' }
+        ];
+
+        setInterval(() => {
+            const item = document.createElement('i');
+            const randomTemplate = iconTemplates[Math.floor(Math.random() * iconTemplates.length)];
+            
+            item.className = `${randomTemplate.class} falling-item`;
+            item.style.left = Math.random() * 100 + 'vw';
+            item.style.animationDuration = (Math.random() * 6 + 6) + 's'; // السرعة ناعمة (بين 6 لـ 12 ثانية)
+            item.style.fontSize = (Math.random() * 1.6 + 1.1) + 'rem'; // مقاسات متنوعة وشيك
+            
+            container.appendChild(item);
+
+            // حذف الأيقونة بعد وصولها لنهاية الشاشة للحفاظ على أداء المتصفح
+            setTimeout(() => { item.remove(); }, 12000);
+        }, 500); // إظهار رمز جديد كل نصف ثانية لمنظر ممتلئ وأنيق
+    }
+
+    createFallingIcons();
+</script>
+</body>
+</html>

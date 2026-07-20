@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الدروس</title>
+        <link href="logo.png" type="image/x-icon" rel="icon"/>
+    <style>
+        body { background: #0f172a; color: white; font-family: 'Cairo', sans-serif; padding: 20px; }
+        .lesson { background: #1e293b; padding: 15px; margin: 10px; border-radius: 10px; display: flex; justify-content: space-between; }
+        a { color: #38bdf8; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>محتوى الكورس</h1>
+    <div id="container"></div>
+
+    <script>
+        // الحماية
+        if(localStorage.getItem('loggedIn') !== 'true') window.location.href = "account.html";
+
+        const container = document.getElementById('container');
+        const playlistId = "PLknwEmKsW8Os7rKViMCL8x6irVJT7McSS";
+
+        // إضافة الفيديو التمهيدي (#0) كأول عنصر في القائمة (index = 1 في قائمة التشغيل)
+        container.innerHTML += `
+            <div class="lesson">
+                <span>الدرس التمهيدي (#0)</span>
+                <a href="https://www.youtube.com/watch?v=_QO55W7KPmI&list=${playlistId}&index=1" target="_blank">مشاهدة الشرح</a>
+            </div>`;
+
+        // توليد بقية الدروس من 1 إلى 51 (حيث تبدأ من index = 2 في قائمة التشغيل)
+        for(let i = 1; i <= 51; i++) {
+            let playlistIndex = i + 1; // لأن الدرس الأول ترتيبه الثاني في القائمة بعد التمهيدي
+            container.innerHTML += `
+                <div class="lesson">
+                    <span>الدرس رقم ${i}</span>
+                    <a href="https://www.youtube.com/watch?list=${playlistId}&index=${playlistIndex}" target="_blank">مشاهدة الشرح</a>
+                </div>`;
+        }
+    </script>
+</body>
+</html>
